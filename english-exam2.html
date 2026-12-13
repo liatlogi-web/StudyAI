@@ -78,7 +78,7 @@ function render(){
 function result(){const q=questions[index],yes=q.typed?pending.ok:pending.selected===q.right;for(const b of $("answers").children){b.disabled=true;const n=Number(b.dataset.n);if(n===q.right)b.classList.add("good");else if(n===pending.selected)b.classList.add("bad")}
  $("feedback").hidden=false;$("feedback").textContent=(yes?"✅ נכון! ":"❌ לא נכון. ")+(q.typed?"התשובה: "+q.expected+". ":"")+q.exp;$("next").hidden=false;$("next").textContent=index===questions.length-1?"הצג את הציון":"לשאלה הבאה ←";
 }
-function normalizeEnglish(v){return String(v||"").toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\\s+/g," ")}
+function normalizeEnglish(v){return String(v||"").toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\s+/g," ")}
 function checkTyped(){
  if(pending||!questions[index]?.typed)return;
  const typed=$("typed").value.trim();if(!typed)return;
